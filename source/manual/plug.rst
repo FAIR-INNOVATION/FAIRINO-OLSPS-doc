@@ -10,7 +10,7 @@
 -------------------
 点击插件-插件授权，可查看AIRLab唯一标识及各插件授权状态。
 
-.. figure:: plug/ Plugin_License.png
+.. figure:: plug/Plugin_License.png
 	:align: center
 	:width: 3in
 
