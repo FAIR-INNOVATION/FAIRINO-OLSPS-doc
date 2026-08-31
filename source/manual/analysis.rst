@@ -100,9 +100,9 @@ AIRLab软件初始界面如图3-1所示，主要分为五个部分。界面中�
 
 窗口
 ~~~~~~~~~~~~~~~~~~~
-“窗口”包含“软固件升级”、“关于”、“版本校验”、“日志”、“虚拟相机”、“TCF及相机手眼标定”、“数据源导出”。点击不同的选项，AIRLab出现不同的功能弹窗。详细功能和用法说明见3.6节中的弹窗介绍。
+“窗口”包含“软固件升级”、“关于”、“版本校验”、“日志”、“虚拟相机”、“TCF及相机手眼标定”、“数据源导出”、“自定义图标”。点击不同的选项，AIRLab出现不同的功能弹窗。详细功能和用法说明见3.7节中的弹窗介绍。
 
-.. figure:: analysis/8.png
+.. figure:: analysis/menu_funcs_1.png
 	:align: center
 	:width: 2.5in
 
@@ -871,7 +871,7 @@ SLAM建图
 
 	三维场景中工件模型及焊缝数据
 
-点击焊缝编辑下的加号弹出焊缝选择弹窗，该弹窗会将当前所有识别的焊缝按照“平焊”和“立焊”分类，如下图所示。
+点击焊缝编辑下的加号-点击批量添加焊缝，弹出焊缝选择弹窗，该弹窗会将当前所有识别的焊缝按照“平焊”和“立焊”分类，如下图所示。
 
 .. figure:: analysis/all_not_selected.png
 	:align: center
@@ -904,6 +904,54 @@ SLAM建图
 	:width: 6in
 
 	焊缝添加属性-圆弧属性
+
+同时软件还提供连续焊缝的选项，其是指将多条连续的焊缝视为一条完整的连续焊缝去操作。若想添加连续焊缝，点击焊缝编辑下的加号-点击添加连续焊缝，会相应弹出添加连续焊缝弹窗，如下图所示。
+
+.. figure:: analysis/ContinueWeld_1.png
+	:align: center
+	:width: 6in
+
+	连续焊缝添加弹窗
+
+选择想要勾选的连续焊缝编号，在复选框中勾选，此时软件会把不与选中焊缝连续的焊缝给禁用选择。保留与选中目标连续的焊缝的复选框，供用户选择。
+
+.. figure:: analysis/ContinueWeld_2.png
+	:align: center
+	:width: 6in
+
+	连续焊缝勾选
+
+完成所想添加的连续焊缝勾选后，点击下方的“选择完成”按钮，若误勾选焊缝，可以点击左侧的“重置选择”按钮进行焊缝的重新选择。相应的，选中的焊缝会被添加至下方的“已选择焊缝”列表中。
+
+.. figure:: analysis/ContinueWeld_3.png
+	:align: center
+	:width: 6in
+
+	完成连续焊缝选择
+
+可以对选择列表中的焊缝进行焊缝工艺的绑定，以及单条焊缝的反向参数进行设置，具体过程如下图所示。
+
+.. figure:: analysis/ContinueWeld_4.png
+	:align: center
+	:width: 6in
+
+	连续焊缝添加参数编辑
+
+在完成以上连续焊缝的参数编辑后，就可以点击下方“确认添加”按钮，此时就会将这条连续焊缝添加至焊缝列表中，如下图所示。
+
+.. figure:: analysis/ContinueWeld_5.png
+	:align: center
+	:width: 6in
+
+	连续焊缝添加完成
+
+完成以上连续焊缝的添加后，若想再次批量添加焊缝，打开相应弹窗后，已添加的焊缝会在其勾选框前标注相应状态，不允许重复进行焊缝的添加。
+
+.. figure:: analysis/ContinueWeld_6.png
+	:align: center
+	:width: 6in
+
+	重复添加焊缝状态显示
 
 完整焊缝添加后，可以点击“焊缝编辑”标题上的“筛选”图标，进行焊缝筛选，统一对添加的焊缝进行参数设置，如下图所示。
 
@@ -1686,9 +1734,9 @@ Step3：导入成功后，点击“标定”按钮，进入“龙门扩展轴标
 
 当升级包损坏或者不完整时，界面会出现升级失败的反馈，并会将AIRLab版本回滚至升级前的状态，完成后点击确认重启软件，重新检查升级包后再次更新。
 
-.. figure:: analysis/update_error_backup.png
-	:align: center
-	:width: 6in
+.. figure-row:: analysis/software_upgrade_failure.png analysis/software_upgrade_rollback_completed.png
+	:alt-1: AIRLab软件升级失败反馈
+	:alt-2: AIRLab软件升级回滚完成
 
 	AIRLab软件升级失败及回滚
 
@@ -2053,6 +2101,8 @@ AIRLab在菜单栏“焊接(W)”中的“位姿计算策略设置”项，提�
 
 焊缝编辑弹窗
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
+- 非连续焊缝编辑
+
 点击焊缝编辑模块，添加焊缝后点击编辑图标三维场景中出现焊缝编辑弹窗如图所示。
 
 .. figure:: analysis/weldEdit1.png
@@ -2101,14 +2151,41 @@ AIRLab在菜单栏“焊接(W)”中的“位姿计算策略设置”项，提�
   
 焊接工艺设置：对于需要绑定焊接工艺的焊缝；选择“是”则需要选择要绑定的焊接工艺类型和具体的焊接工艺。对于柱塞焊缝选择的焊缝类型为“圆柱填充工艺”，其他焊缝选择的焊接类型为“焊接工艺”。
 
+- 连续焊缝编辑
+
+与非连续焊缝类似，选中目标焊缝，点击修改图标后打开相应的焊缝编辑弹窗，如下图所示。
+
+.. figure:: analysis/ContinueWeld_edit_1.png
+	:align: center
+	:width: 5in
+
+	焊缝编辑弹窗——连续焊缝
+
+相应的各个参数含义与非连续焊缝一致，只不过在编辑整条连续焊缝时，只能对整条焊缝的渐进点和撤退点进行编辑。如果想要对其中的单段焊缝进行编辑，需要点击下方“是否开启单段编辑”中选择“是”，其界面变化如下。
+
+.. figure:: analysis/ContinueWeld_edit_2.png
+	:align: center
+	:width: 5in
+
+	连续焊缝-单段编辑
+
+此时，其中的编辑参数就与非连续焊缝相一致，单段的编辑结果也会在三维场景中相应变化。
+
 焊缝推理功能
 
-使用场景：1.相机与工件、夹具或环境发生干涉，导致可获取的点云数据不完整；2.工件焊缝特征不明显或局部特征缺失，导致部分焊缝无法被有效识别。
+使用场景：焊缝推理功能作为拍摄识别的补充手段，应优先使用拍摄识别，仅在拍摄识别受限且系统误差较小的场景下使用。适用于以下情况：
+
+1. 相机与工件、夹具或周围环境存在干涉，导致无法完整获取焊缝区域的点云数据；
+2. 工件焊缝特征不明显或存在局部特征缺失，导致部分焊缝无法通过拍摄有效识别。
 
 使用方法：在对该焊缝进行编辑时，开启此功能的按钮。精定位时，不需要再对该焊缝进行拍照。
 
-.. important::
-	1.必须保证焊缝编辑列表中有2条以上的非共线的直线焊缝是识别的；2.如果推理焊缝的数量超过总编辑焊缝数量的一半（即推理比例过大），可能会影响焊接精度。3.推理焊缝的Lua轨迹是紫色的，识别焊缝的Lua轨迹是红色的；此外生成的lua程序节点和点位中，推理焊缝都会含有“_Inference”标识，如下图所示。
+.. admonition:: 注意事项
+   :class: attention
+
+   1. 必须保证焊缝编辑列表中有 2 条以上非共线的直线焊缝被识别；
+   2. 如果推理焊缝数量超过编辑焊缝总数的一半，即推理比例过大，可能会影响焊接精度；
+   3. 推理焊缝的 Lua 轨迹为紫色，识别焊缝的 Lua 轨迹为红色。此外，在生成的 Lua 程序节点和点位中，推理焊缝均含有 ``_Inference`` 标识，如下图所示。
 
 .. figure:: analysis/weldedit1_1.png
 	:align: center
@@ -2446,17 +2523,17 @@ Setp2：接下来将扩展轴运行至完成某个工件焊接所需的位置，
 
 Setp3：接着选择在该扩展轴位置，想要进行的焊接任务所对应的工程文件，点击“选择”后弹出选择画面，再次点击“打开”确认选择，如下图所示。
 
-.. figure:: analysis/multiple_station_usda_import.png
-	:align: center
-	:width: 6in
+.. figure-row:: analysis/multiple_station_project_file_selection.png analysis/multiple_station_project_path_result.png
+	:alt-1: 多工位自动运行——工程文件选择界面
+	:alt-2: 多工位自动运行——工程路径选择结果
 
 	工程路径选择界面与结果
 
 Setp4：最后选择这次设置的变更方式，一共有三个选项“添加”、“修改”与“删除”。确认变更选项后点击“确定”按钮及完成设置，如果要修改则选中想要修改的设置项，点击“确定”即可完成修改，删除也同理，过程如下图所示。
 
-.. figure:: analysis/multiple_station_add_delete.png
-	:align: center
-	:width: 6in
+.. figure-row:: analysis/multiple_station_add_result.png analysis/multiple_station_modify_result.png
+	:alt-1: 多工位自动运行——添加设置结果
+	:alt-2: 多工位自动运行——修改设置结果
 
 	添加与修改
 
@@ -2721,25 +2798,25 @@ AIRLab提供了针对“单自由度直线导轨”类型扩展轴的标定方�
 
 Step1：打开提到的“扩展轴坐标系标定”界面，首先点击“清空坐标系”按钮，并且确定“当前应用的工具坐标系是否已标定”选项，标定扩展轴的前提是当前应用的工具坐标系是已经正确标定过的，确认后会出现“询问”弹窗，完成确认后正式开始标定设置；
 
-.. figure:: analysis/exaxis_calibration_ui_popup.png
-	:align: center
-	:width: 6in
+.. figure-row:: analysis/exaxis_calibration_setup.png analysis/exaxis_calibration_confirmation.png
+	:alt-1: 扩展轴坐标系标定——标定设置界面
+	:alt-2: 扩展轴坐标系标定——开始标定确认弹窗
 
 	扩展轴坐标系标定界面（左）与弹窗提示（右）
 
 Step2：点击“伺服使能”按钮，使能扩展轴，若成功则会变为绿色，反之为红色并有错误弹窗提示。若使能成功，则移动到合适的位置点击“零点设置”按钮，完成初始设置。流程如下图所示；
 
-.. figure:: analysis/exaxis_enable.png
-	:align: center
-	:width: 6in
+.. figure-row:: analysis/exaxis_servo_enabled.png analysis/exaxis_zero_set.png
+	:alt-1: 扩展轴坐标系标定——伺服使能
+	:alt-2: 扩展轴坐标系标定——零点设置
 
 	扩展轴伺服使能与零点设置
 
 Step3：保持扩展轴不动，改变机械臂末端工具姿态，使末端工具对准扩展轴上固定一点，点击“设置点1”，按钮变为“修改点1”后及完成设置，若要修改该点则重复上述操作。类似的，调整工具姿态（夹角约30°）后完成“设置点2”过程，整个过程如下图所示；
 
-.. figure:: analysis/exaxis_setpoint1_2.png
-	:align: center
-	:width: 6in
+.. figure-row:: analysis/exaxis_point1_set.png analysis/exaxis_point2_set.png
+	:alt-1: 扩展轴坐标系标定——设置点1
+	:alt-2: 扩展轴坐标系标定——设置点2
 
 	扩展轴设置点1与设置点2
 
@@ -2769,9 +2846,9 @@ Step6：以上步骤完成后，点击“计算”按钮计算工具位姿，显
 
 Step7：检查计算结果无误后，点击“保存”按钮，将会把计算结果保存在本地路径~/AIRLabExe/Data/import_config/Cleargun_cutwire_settings.config下的[Exaxis_coord_value_list]中，本次示例中标定的是Exaxis1，所以保存的内容为&lt;1=“标定计算结果”&gt;，同时“扩展轴设置”中也出现了标定成功的Exaxis1选项，过程如下图所示。如果标定的扩展轴坐标系正确无误（RX、RY、RZ的值是接近于0的），点击按钮“应用”即将标定的扩展轴坐标系下发应用到机器人控制器中。
 
-.. figure:: analysis/exaxis_cal_res_save.png
-	:align: center
-	:width: 6in
+.. figure-row:: analysis/exaxis_saved_config.png analysis/exaxis_settings_result.png
+	:alt-1: 扩展轴坐标系标定结果——本地配置文件
+	:alt-2: 扩展轴坐标系标定结果——扩展轴设置界面
 
 	扩展轴坐标系计算结果保存
 
@@ -3443,6 +3520,26 @@ Step7：检查计算结果无误后，点击“保存”按钮，将会把计算
 
 	软件模式设置
 
+同时，在不同模式下，软件所监控的系统状态也是不同的。默认模式下，需要监控本站的机器人以及相机；主站模式下，需要监控外部从站的状态，以及主站的龙门设备状态和从站的机器人以及相机状态；从站模式下，需要监控本站的机器人和相机状态以及主站的工作站状态。具体如下：
+
+.. figure:: analysis/gantry_device_state_1.png
+	:align: center
+	:width: 5in
+
+	系统状态-默认模式
+
+.. figure:: analysis/gantry_device_state_2.png
+	:align: center
+	:width: 5in
+
+	系统状态-主站模式
+
+.. figure:: analysis/gantry_device_state_3.png
+	:align: center
+	:width: 5in
+
+	系统状态-从站模式
+
 碰撞模型参数化补全
 ~~~~~~~~~~~~~~~~~~~~~~~
 碰撞模型参数化补全功能主要针对较为复杂大型工件的碰撞模型建模。操作步骤如下：
@@ -3468,3 +3565,53 @@ Step7：检查计算结果无误后，点击“保存”按钮，将会把计算
 
 .. important:: 
 	模型体的建模会影响到后续步骤中避障功能的效果，请尽可能地保证模型体与实际工件结构一致。
+
+自定义图标设置
+~~~~~~~~~~~~~~~~~~~~~~~
+点击“窗口”-“自定义图标”，打开“自定义图标”弹窗。需要输入管理员密码才能进入功能页面，如下图所示。
+
+.. figure:: analysis/custom_icon_1.png
+	:align: center
+	:width: 4in
+
+	自定义图标-管理员密码
+
+输入正确的管理员密码后，会进入“自定义图标”功能页面，如下图所示。
+
+.. figure:: analysis/custom_icon_2.png
+	:align: center
+	:width: 4in
+
+	自定义图标-功能页面
+
+点击“选择路径”按钮，会打开相应的自定义图标压缩包(.zip)选择页面，如下图所示。
+
+.. figure:: analysis/custom_icon_3.png
+	:align: center
+	:width: 4in
+
+	自定义图标-压缩包选择
+
+完成压缩包选择后，相应的输入框内会显示选择的自定义图标压缩包路径，如下图所示。
+
+.. figure:: analysis/custom_icon_4.png
+	:align: center
+	:width: 4in
+
+	自定义图标-压缩包路径
+
+完成以上压缩包选择后，点击“保存配置”按钮，即可使压缩包中的自定义图标生效，相应软件标题以及桌面软件快捷方式图标都会变成所选择的自定义图标，如下图所示。
+
+.. figure:: analysis/custom_icon_6.png
+	:align: center
+	:width: 6in
+
+	自定义图标-软件自定义图标模式
+
+如果想要恢复AIRLab的默认图标，点击“重置配置”按钮，并完成二次确认即可，软件标题图标及桌面图标会恢复为AIRLab的默认图标，如下图所示。
+
+.. figure:: analysis/custom_icon_5.png
+	:align: center
+	:width: 6in
+
+	自定义图标-软件默认图标模式

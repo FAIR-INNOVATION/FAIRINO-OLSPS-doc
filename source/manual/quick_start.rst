@@ -28,9 +28,9 @@
 
 	标准版本
 
-.. figure:: quick_start/4.png
-	:align: center
-	:width: 3in
+.. figure-row:: quick_start/camera_protective_cover_closed.png quick_start/camera_protective_cover_open.png
+	:alt-1: 配备保护罩版本——保护罩关闭
+	:alt-2: 配备保护罩版本——保护罩打开
 
 	配备保护罩版本
 
@@ -418,25 +418,26 @@ Step1：首先打开前文提到的“工具坐标系手动标定”界面，然
 
 Step2：控制机械臂以某个姿态将机械臂末端工具对准标定工具的顶端（固定参考点），等待机械臂移动就位后，点击界面的“设置点1”按钮，当按钮变成“修改点1”则说明点位设置成功，若要修改所设置点位，则点击“修改点1”进行重复步骤。过程如下图所示；
 
-.. figure:: quick_start/14.png
-	:align: center
-	:width: 6in
+.. figure-row:: quick_start/tool_calibration_point1_pose.png quick_start/tool_calibration_point1_set.png
+	:alt-1: 工具坐标系六点法设置点1——机械臂姿态
+	:alt-2: 工具坐标系六点法设置点1——标定界面
 
 	设置点1
 
 Step3：改变机械臂的姿态同样将机械臂末端工具对准标定工具的顶端（固定参考点），等待机械臂移动就位后，点击界面的“设置点2”按钮，当按钮变成“修改点2”则说明点位设置成功，若要修改所设置点位，则点击“修改点2”进行重复步骤。过程如下图所示；
 
-.. figure:: quick_start/15.png
-	:align: center
-	:width: 6in
+.. figure-row:: quick_start/tool_calibration_point2_pose.png quick_start/tool_calibration_point2_set.png
+	:alt-1: 工具坐标系六点法设置点2——机械臂姿态
+	:alt-2: 工具坐标系六点法设置点2——标定界面
 
 	设置点2
 
 Step4：再次改变机械臂的姿态，将机械臂末端工具对准标定工具的顶端（固定参考点），等待机械臂移动就位后，点击界面的“设置点3”按钮，当按钮变成“修改点3”则说明点位设置成功，若要修改所设置点位，则点击“修改点3”进行重复步骤。点位3设置完成后，页面上的标定点位示意图切换为点位4，按照示意图开始设置点位4即可。过程如下图所示；
 
-.. figure:: quick_start/16.png
-	:align: center
-	:width: 6in
+.. figure-row:: quick_start/tool_calibration_point3_pose.png quick_start/tool_calibration_point3_set.png quick_start/tool_calibration_point4_guide.png
+	:alt-1: 工具坐标系六点法设置点3——机械臂姿态
+	:alt-2: 工具坐标系六点法设置点3——标定界面
+	:alt-3: 工具坐标系六点法设置点4——姿态示意
 
 	设置点3
 
@@ -445,25 +446,27 @@ Step5：调整机械臂姿态，这次需要将机械臂末端竖直对准标定
 .. important::
 	点4的姿态在调整时，需要将焊枪弯曲的方向对准在机器人基坐标系的X或Y轴方向上！这样在Step6中只要在X或Y轴方向进行一次移动就可以得到点5。
 
-.. figure:: quick_start/17.png
-	:align: center
-	:width: 6in
+.. figure-row:: quick_start/tool_calibration_point4_pose.png quick_start/tool_calibration_point4_set.png quick_start/tool_calibration_point5_guide.png
+	:alt-1: 工具坐标系六点法设置点4——机械臂姿态
+	:alt-2: 工具坐标系六点法设置点4——标定界面
+	:alt-3: 工具坐标系六点法设置点5——姿态示意
 
 	设置点4
 
 Step6：保持机械臂的姿态不变，利用基坐标系移动，在水平方向上向焊枪弯曲的方向移动一段距离，该方向即设定的工具坐标系X轴正方向。等待机械臂移动就位后，点击界面的“设置点5”按钮，当按钮变成“修改点5”则说明点位设置成功，若要修改所设置点位，则点击“修改点5”进行重复步骤。点位5设置完成后，页面上的标定点位示意图切换为点位6，按照示意图开始设置点位6即可。过程如下图所示；
 
-.. figure:: quick_start/18.png
-	:align: center
-	:width: 6in
+.. figure-row:: quick_start/tool_calibration_point5_pose.png quick_start/tool_calibration_point5_set.png quick_start/tool_calibration_point6_guide.png
+	:alt-1: 工具坐标系六点法设置点5——机械臂姿态
+	:alt-2: 工具坐标系六点法设置点5——标定界面
+	:alt-3: 工具坐标系六点法设置点6——姿态示意
 
 	设置点5
 
 Step7：回到固定参考点，垂直往上移动一段距离，该方向即工具坐标系Z轴正方向，工具坐标系Y正方向则通过右手定则确定。等待机械臂移动就位后，点击界面的“设置点6”按钮，当按钮变成“修改点6”则说明点位设置成功，若要修改所设置点位，则点击“修改点6”进行重复步骤。过程如下图所示；
 
-.. figure:: quick_start/19.png
-	:align: center
-	:width: 6in
+.. figure-row:: quick_start/tool_calibration_point6_pose.png quick_start/tool_calibration_point6_set.png
+	:alt-1: 工具坐标系六点法设置点6——机械臂姿态
+	:alt-2: 工具坐标系六点法设置点6——标定界面
 
 	设置点6
 
@@ -478,9 +481,9 @@ Step8：以上步骤完成后，点击“计算”按钮计算工具位姿，显
 Step9：检查计算结果无误后，点击“保存”按钮，将会把计算结果保存在本地路径~/AIRLabExe/Data/import_config/Cleargun_cutwire_settings.config下的[Tool_coord_value_list]中，本次示例中标定的是tool3，所以保存的内容为<3=“标定计算结果”>，同时“工具设置”中也出现了标定成功的tool3选项，过程如下图所示。
 
 
-.. figure:: quick_start/21.png
-	:align: center
-	:width: 6in
+.. figure-row:: quick_start/tool_calibration_saved_config.png quick_start/tool_calibration_tool_settings.png
+	:alt-1: 工具坐标系标定结果——本地配置文件
+	:alt-2: 工具坐标系标定结果——工具设置界面
 
 	工具坐标系计算结果保存
 
