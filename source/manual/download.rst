@@ -1,4 +1,4 @@
 AIRLab软件下载
 ========================================
 
-   :download:`FAIRINO-AIRLabSoftware-V2.3.0-20260831 <https://pan.baidu.com/s/16hwP8IolZjBiJ1lU6u6zfA?pwd=k95i>`
+   :download:`FAIRINO-AIRLabSoftware-V2.4.0-20260930 <https://pan.baidu.com/s/1OsUnPy0x9xVSwJUhatVTAw?pwd=c7fi#list/path=%2F>`
