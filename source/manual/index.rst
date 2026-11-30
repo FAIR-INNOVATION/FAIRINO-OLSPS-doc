@@ -10,6 +10,7 @@ AIRLab软件用户手册
     quick_start
     analysis
     plug
+    camera_capture
     
 版本说明
 ==================
